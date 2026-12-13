@@ -1,7 +1,7 @@
 {
-  "name": "Snake Rush",
-  "short_name": "Snake Rush",
-  "description": "A modern snake game with combos, power-ups and portals.",
+  "name": "Neon Serpent",
+  "short_name": "Neon Serpent",
+  "description": "Free online Snake game with combos, power-ups and portals.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",

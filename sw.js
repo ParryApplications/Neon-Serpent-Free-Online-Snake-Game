@@ -1,6 +1,6 @@
-// Snake Rush service worker: precache the app shell, serve cache-first, refresh in background.
+// Neon Serpent service worker: precache the app shell, serve cache-first, refresh in background.
 // Bump CACHE when you ship changes so old copies are dropped.
-const CACHE = 'snake-rush-v3';
+const CACHE = 'neon-serpent-v4';
 const SHELL = [
   './', './index.html', './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png',
