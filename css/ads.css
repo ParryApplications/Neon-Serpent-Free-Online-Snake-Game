@@ -1,0 +1,611 @@
+/* ===================================
+   Snake Game - Advertisement Styles
+   Responsive ad container layouts
+   =================================== */
+
+/* ===================================
+   Base Ad Container Styles
+   =================================== */
+
+.ad-container {
+    background: var(--tertiary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: var(--spacing-md) 0;
+    overflow: hidden;
+    position: relative;
+    transition: all var(--transition-base);
+}
+
+.ad-container:hover {
+    border-color: var(--accent-color);
+}
+
+.ad-placeholder {
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: var(--spacing-md);
+    text-align: center;
+}
+
+/* Loading state */
+.ad-container.loading {
+    background: linear-gradient(
+        90deg,
+        var(--tertiary-bg) 0%,
+        var(--secondary-bg) 50%,
+        var(--tertiary-bg) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* Loaded state */
+.ad-container.loaded .ad-placeholder {
+    display: none;
+}
+
+/* Error state */
+.ad-container.error {
+    border-color: var(--danger-color);
+    opacity: 0.5;
+}
+
+.ad-container.error .ad-placeholder::before {
+    content: '⚠️ ';
+}
+
+/* ===================================
+   Ad Zone 1 - Top Banner
+   =================================== */
+
+.ad-zone-1 {
+    width: 100%;
+    min-height: 50px;
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Mobile Portrait */
+@media (max-width: 575px) {
+    .ad-zone-1 {
+        min-height: 50px;
+        max-width: 320px;
+        margin: 0 auto var(--spacing-md);
+    }
+    
+    .ad-zone-1[data-ad-size="728x90"] {
+        display: none; /* Hide large banner on mobile */
+    }
+}
+
+/* Mobile Landscape */
+@media (min-width: 576px) and (max-width: 767px) {
+    .ad-zone-1 {
+        min-height: 60px;
+        max-width: 468px;
+        margin: 0 auto var(--spacing-md);
+    }
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 991px) {
+    .ad-zone-1 {
+        min-height: 90px;
+        max-width: 728px;
+        margin: 0 auto var(--spacing-lg);
+    }
+}
+
+/* Desktop */
+@media (min-width: 992px) {
+    .ad-zone-1 {
+        min-height: 90px;
+        max-width: 728px;
+        margin: 0 auto var(--spacing-lg);
+    }
+}
+
+/* ===================================
+   Ad Zone 2 - Sidebar/Medium Rectangle
+   =================================== */
+
+.ad-zone-2 {
+    width: 100%;
+    min-height: 200px;
+    margin: var(--spacing-md) 0;
+}
+
+/* Hide on mobile */
+@media (max-width: 767px) {
+    .ad-zone-2 {
+        display: none;
+    }
+}
+
+/* Tablet - Medium Rectangle */
+@media (min-width: 768px) and (max-width: 991px) {
+    .ad-zone-2[data-ad-size="300x250"] {
+        min-height: 250px;
+        max-width: 300px;
+    }
+    
+    .ad-zone-2[data-ad-size="160x600"] {
+        display: none; /* Hide skyscraper on tablet */
+    }
+}
+
+/* Desktop - Skyscraper */
+@media (min-width: 992px) {
+    .ad-zone-2[data-ad-size="160x600"] {
+        min-height: 600px;
+        max-width: 160px;
+    }
+    
+    .ad-zone-2[data-ad-size="300x250"] {
+        display: none; /* Hide medium rectangle on desktop */
+    }
+}
+
+/* ===================================
+   Ad Zone 3 - Secondary Sidebar
+   =================================== */
+
+.ad-zone-3 {
+    width: 100%;
+    min-height: 250px;
+    margin: var(--spacing-lg) 0;
+}
+
+/* Hide on mobile and small tablet */
+@media (max-width: 767px) {
+    .ad-zone-3 {
+        display: none;
+    }
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 991px) {
+    .ad-zone-3[data-ad-size="300x250"] {
+        min-height: 250px;
+        max-width: 300px;
+    }
+}
+
+/* Desktop */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .ad-zone-3[data-ad-size="300x250"] {
+        min-height: 250px;
+        max-width: 300px;
+    }
+    
+    .ad-zone-3[data-ad-size="300x600"] {
+        display: none; /* Hide half-page on smaller desktop */
+    }
+}
+
+/* Large Desktop - Half Page */
+@media (min-width: 1200px) {
+    .ad-zone-3[data-ad-size="300x600"] {
+        min-height: 600px;
+        max-width: 300px;
+    }
+    
+    .ad-zone-3[data-ad-size="300x250"] {
+        display: none; /* Hide medium rectangle on large desktop */
+    }
+}
+
+/* ===================================
+   Ad Size Specific Styles
+   =================================== */
+
+/* Mobile Banner (320x50) */
+.ad-container[data-ad-size="320x50"] {
+    width: 320px;
+    height: 50px;
+}
+
+/* Mobile Banner Large (320x100) */
+.ad-container[data-ad-size="320x100"] {
+    width: 320px;
+    height: 100px;
+}
+
+/* Banner (468x60) */
+.ad-container[data-ad-size="468x60"] {
+    width: 468px;
+    height: 60px;
+}
+
+/* Leaderboard (728x90) */
+.ad-container[data-ad-size="728x90"] {
+    width: 728px;
+    height: 90px;
+}
+
+/* Medium Rectangle (300x250) */
+.ad-container[data-ad-size="300x250"] {
+    width: 300px;
+    height: 250px;
+}
+
+/* Large Rectangle (336x280) */
+.ad-container[data-ad-size="336x280"] {
+    width: 336px;
+    height: 280px;
+}
+
+/* Skyscraper (160x600) */
+.ad-container[data-ad-size="160x600"] {
+    width: 160px;
+    height: 600px;
+}
+
+/* Wide Skyscraper (300x600) */
+.ad-container[data-ad-size="300x600"] {
+    width: 300px;
+    height: 600px;
+}
+
+/* Square (200x200) */
+.ad-container[data-ad-size="200x200"] {
+    width: 200px;
+    height: 200px;
+}
+
+/* ===================================
+   Responsive Ad Containers
+   =================================== */
+
+.ad-container.responsive {
+    width: 100%;
+    height: auto;
+    min-height: 50px;
+}
+
+.ad-container.responsive[data-ad-size] {
+    width: 100%;
+    height: auto;
+}
+
+/* ===================================
+   Ad Lazy Loading
+   =================================== */
+
+.ad-container[data-lazy="true"] {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.ad-container[data-lazy="true"].visible {
+    opacity: 1;
+}
+
+/* ===================================
+   Ad Refresh Indicator
+   =================================== */
+
+.ad-container.refreshing::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--accent-color);
+    animation: adRefresh 2s ease-in-out;
+}
+
+@keyframes adRefresh {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* ===================================
+   Ad Viewability Tracking
+   =================================== */
+
+.ad-container[data-viewable="true"] {
+    border-color: var(--accent-color);
+}
+
+/* ===================================
+   Sticky Ad Containers
+   =================================== */
+
+.ad-container.sticky {
+    position: sticky;
+    top: var(--spacing-lg);
+    z-index: var(--z-dropdown);
+}
+
+/* ===================================
+   Interstitial Ad Overlay
+   =================================== */
+
+.ad-interstitial {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(10px);
+    z-index: var(--z-modal);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-lg);
+}
+
+.ad-interstitial.active {
+    display: flex;
+}
+
+.ad-interstitial-content {
+    background: var(--tertiary-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    max-width: 90vw;
+    max-height: 90vh;
+    position: relative;
+    border: 2px solid var(--border-color);
+}
+
+.ad-interstitial-close {
+    position: absolute;
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    background: var(--danger-color);
+    color: var(--text-primary);
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: var(--text-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    z-index: 1;
+}
+
+.ad-interstitial-close:hover {
+    background: #ff0000;
+    transform: scale(1.1);
+}
+
+.ad-interstitial-timer {
+    position: absolute;
+    top: var(--spacing-sm);
+    left: var(--spacing-sm);
+    background: var(--secondary-bg);
+    color: var(--text-primary);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-family: 'Orbitron', monospace;
+}
+
+/* ===================================
+   Rewarded Ad Button
+   =================================== */
+
+.ad-rewarded-btn {
+    background: var(--warning-color);
+    color: var(--secondary-bg);
+    border: none;
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: var(--text-base);
+    transition: all var(--transition-base);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.ad-rewarded-btn:hover {
+    background: #ffaa00;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+}
+
+.ad-rewarded-btn::before {
+    content: '🎁';
+    font-size: var(--text-xl);
+}
+
+/* ===================================
+   Ad Blocker Detection
+   =================================== */
+
+.ad-blocker-notice {
+    background: var(--warning-color);
+    color: var(--secondary-bg);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    text-align: center;
+    margin: var(--spacing-lg) 0;
+    display: none;
+}
+
+.ad-blocker-notice.active {
+    display: block;
+}
+
+.ad-blocker-notice h3 {
+    margin-bottom: var(--spacing-md);
+    color: var(--secondary-bg);
+}
+
+.ad-blocker-notice p {
+    margin-bottom: var(--spacing-md);
+    color: var(--secondary-bg);
+}
+
+/* ===================================
+   Native Ad Styles
+   =================================== */
+
+.ad-native {
+    background: var(--tertiary-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    margin: var(--spacing-md) 0;
+}
+
+.ad-native-label {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: var(--spacing-sm);
+}
+
+.ad-native-content {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+}
+
+.ad-native-image {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+}
+
+.ad-native-text {
+    flex: 1;
+}
+
+.ad-native-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+    font-size: var(--text-base);
+}
+
+.ad-native-description {
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    margin-bottom: var(--spacing-sm);
+}
+
+.ad-native-cta {
+    background: var(--accent-color);
+    color: var(--secondary-bg);
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    display: inline-block;
+    transition: all var(--transition-fast);
+}
+
+.ad-native-cta:hover {
+    background: #00cc6a;
+    transform: translateY(-1px);
+}
+
+/* ===================================
+   Ad Performance Optimization
+   =================================== */
+
+/* Reduce motion for ads */
+@media (prefers-reduced-motion: reduce) {
+    .ad-container,
+    .ad-interstitial,
+    .ad-native {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Print - Hide all ads */
+@media print {
+    .ad-container,
+    .ad-interstitial,
+    .ad-native,
+    .ad-blocker-notice {
+        display: none !important;
+    }
+}
+
+/* ===================================
+   Ad Container Aspect Ratios
+   =================================== */
+
+.ad-container[data-aspect="banner"] {
+    aspect-ratio: 728 / 90;
+}
+
+.ad-container[data-aspect="square"] {
+    aspect-ratio: 1 / 1;
+}
+
+.ad-container[data-aspect="rectangle"] {
+    aspect-ratio: 300 / 250;
+}
+
+.ad-container[data-aspect="skyscraper"] {
+    aspect-ratio: 160 / 600;
+}
+
+/* ===================================
+   Accessibility
+   =================================== */
+
+.ad-container[aria-label] {
+    position: relative;
+}
+
+/* Screen reader only text */
+.ad-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* ===================================
+   Ad Network Specific Overrides
+   =================================== */
+
+/* Google AdSense */
+.adsbygoogle {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Media.net */
+.mnet-container {
+    width: 100%;
+    height: 100%;
+}
+
+/* PropellerAds */
+.propeller-container {
+    width: 100%;
+    height: 100%;
+}

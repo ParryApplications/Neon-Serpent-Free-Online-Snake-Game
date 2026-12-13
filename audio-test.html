@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Test - Snake Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a2e;
+            color: #eee;
+        }
+        h1 {
+            color: #0f3;
+            text-align: center;
+        }
+        .test-section {
+            background: #16213e;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 2px solid #0f3;
+        }
+        button {
+            background: #0f3;
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #0c2;
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            background: #0a0a1a;
+        }
+        .success { color: #0f3; }
+        .error { color: #f33; }
+        .info { color: #3af; }
+    </style>
+</head>
+<body>
+    <h1>🎵 Snake Game Audio Test</h1>
+    
+    <div class="test-section">
+        <h2>Audio System Status</h2>
+        <div id="status" class="status"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Individual Sounds</h2>
+        <p>Click each button to test a sound effect:</p>
+        
+        <button onclick="testSound('buttonClick')">Button Click</button>
+        <button onclick="testSound('directionChange')">Direction Change</button>
+        <button onclick="testSound('eatFood')">Eat Food</button>
+        <button onclick="testSound('eatSpecial')">Eat Special</button>
+        <button onclick="testSound('gameStart')">Game Start</button>
+        <button onclick="testSound('levelUp')">Level Up</button>
+        <button onclick="testSound('collision')">Collision</button>
+        <button onclick="testSound('gameOver')">Game Over</button>
+        <button onclick="testSound('achievement')">Achievement</button>
+        <button onclick="testSound('pause')">Pause</button>
+        <button onclick="testSound('resume')">Resume</button>
+        <button onclick="testSound('toggleOn')">Toggle On</button>
+        <button onclick="testSound('toggleOff')">Toggle Off</button>
+        <button onclick="testSound('themeChange')">Theme Change</button>
+    </div>
+
+    <div class="test-section">
+        <h2>Volume Control</h2>
+        <label for="volume">Master Volume: <span id="volumeDisplay">70%</span></label><br>
+        <input type="range" id="volume" min="0" max="100" value="70" style="width: 100%; margin: 10px 0;">
+    </div>
+
+    <div class="test-section">
+        <h2>Console Log</h2>
+        <div id="log" class="status" style="max-height: 200px; overflow-y: auto;"></div>
+    </div>
+
+    <script src="js/constants.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/audio.js"></script>
+    <script>
+        let audioManager;
+        const statusDiv = document.getElementById('status');
+        const logDiv = document.getElementById('log');
+
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const entry = document.createElement('div');
+            entry.className = type;
+            entry.textContent = `[${timestamp}] ${message}`;
+            logDiv.insertBefore(entry, logDiv.firstChild);
+        }
+
+        async function initAudio() {
+            try {
+                audioManager = new AudioManager();
+                await audioManager.init();
+                
+                if (audioManager.audioContext) {
+                    statusDiv.innerHTML = `
+                        <div class="success">✅ Audio System Initialized</div>
+                        <div class="info">AudioContext State: ${audioManager.audioContext.state}</div>
+                        <div class="info">Sample Rate: ${audioManager.audioContext.sampleRate} Hz</div>
+                        <div class="info">Sound Effects: ${audioManager.soundEffectsEnabled ? 'Enabled' : 'Disabled'}</div>
+                        <div class="info">Master Volume: ${Math.round(audioManager.masterVolume * 100)}%</div>
+                    `;
+                    log('Audio system initialized successfully', 'success');
+                } else {
+                    statusDiv.innerHTML = '<div class="error">❌ AudioContext not available</div>';
+                    log('AudioContext not available', 'error');
+                }
+            } catch (error) {
+                statusDiv.innerHTML = `<div class="error">❌ Error: ${error.message}</div>`;
+                log(`Initialization error: ${error.message}`, 'error');
+            }
+        }
+
+        function testSound(soundName) {
+            if (!audioManager) {
+                log('Audio manager not initialized', 'error');
+                return;
+            }
+
+            // Resume AudioContext if suspended
+            if (audioManager.audioContext && audioManager.audioContext.state === 'suspended') {
+                audioManager.audioContext.resume().then(() => {
+                    log('AudioContext resumed', 'success');
+                    playTestSound(soundName);
+                });
+            } else {
+                playTestSound(soundName);
+            }
+        }
+
+        function playTestSound(soundName) {
+            try {
+                log(`Playing sound: ${soundName}`, 'info');
+                audioManager.playSound(soundName);
+                log(`✓ ${soundName} played successfully`, 'success');
+            } catch (error) {
+                log(`✗ Error playing ${soundName}: ${error.message}`, 'error');
+            }
+        }
+
+        // Volume control
+        document.getElementById('volume').addEventListener('input', (e) => {
+            const volume = e.target.value / 100;
+            if (audioManager) {
+                audioManager.setVolume(volume);
+                document.getElementById('volumeDisplay').textContent = `${e.target.value}%`;
+                log(`Volume set to ${e.target.value}%`, 'info');
+            }
+        });
+
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            log('Page loaded, initializing audio...', 'info');
+            initAudio();
+        });
+
+        // Test on first user interaction (required for autoplay policy)
+        document.addEventListener('click', () => {
+            if (audioManager && audioManager.audioContext && audioManager.audioContext.state === 'suspended') {
+                audioManager.audioContext.resume().then(() => {
+                    log('AudioContext resumed after user interaction', 'success');
+                    updateStatus();
+                });
+            }
+        }, { once: true });
+
+        function updateStatus() {
+            if (audioManager && audioManager.audioContext) {
+                statusDiv.innerHTML = `
+                    <div class="success">✅ Audio System Ready</div>
+                    <div class="info">AudioContext State: ${audioManager.audioContext.state}</div>
+                    <div class="info">Sample Rate: ${audioManager.audioContext.sampleRate} Hz</div>
+                    <div class="info">Sound Effects: ${audioManager.soundEffectsEnabled ? 'Enabled' : 'Disabled'}</div>
+                    <div class="info">Master Volume: ${Math.round(audioManager.masterVolume * 100)}%</div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

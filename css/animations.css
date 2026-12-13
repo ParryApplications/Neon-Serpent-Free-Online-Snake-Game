@@ -1,0 +1,620 @@
+/* ===================================
+   Snake Game - Animations
+   Smooth transitions and effects
+   =================================== */
+
+/* ===================================
+   Keyframe Animations
+   =================================== */
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 20px var(--accent-color),
+                     0 0 30px var(--accent-color),
+                     0 0 40px var(--accent-color);
+    }
+    50% {
+        text-shadow: 0 0 10px var(--accent-color),
+                     0 0 20px var(--accent-color),
+                     0 0 30px var(--accent-color);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 0.9;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes scaleOut {
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+@keyframes colorShift {
+    0% {
+        filter: hue-rotate(0deg);
+    }
+    100% {
+        filter: hue-rotate(360deg);
+    }
+}
+
+/* ===================================
+   Animation Classes
+   =================================== */
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-fade-out {
+    animation: fadeOut 0.5s ease-out forwards;
+}
+
+.animate-slide-in-right {
+    animation: slideInRight 0.5s ease-out forwards;
+}
+
+.animate-slide-out-right {
+    animation: slideOutRight 0.5s ease-out forwards;
+}
+
+.animate-slide-in-left {
+    animation: slideInLeft 0.5s ease-out forwards;
+}
+
+.animate-slide-in-up {
+    animation: slideInUp 0.5s ease-out forwards;
+}
+
+.animate-slide-in-down {
+    animation: slideInDown 0.5s ease-out forwards;
+}
+
+.animate-bounce {
+    animation: bounce 1s ease-in-out infinite;
+}
+
+.animate-shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+.animate-pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-glow {
+    animation: glow 2s ease-in-out infinite;
+}
+
+.animate-rotate {
+    animation: rotate 2s linear infinite;
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+}
+
+.animate-scale-out {
+    animation: scaleOut 0.3s ease-out forwards;
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite;
+}
+
+.animate-blink {
+    animation: blink 1s ease-in-out infinite;
+}
+
+/* ===================================
+   Overlay Animations
+   =================================== */
+
+.overlay {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.overlay.closing {
+    animation: fadeOut 0.3s ease-out;
+}
+
+.overlay-content {
+    animation: scaleIn 0.3s ease-out;
+}
+
+/* ===================================
+   Modal Animations
+   =================================== */
+
+.modal {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal.closing {
+    animation: fadeOut 0.3s ease-out;
+}
+
+.modal-content {
+    animation: slideInDown 0.3s ease-out;
+}
+
+.modal.closing .modal-content {
+    animation: slideInUp 0.3s ease-out;
+}
+
+/* ===================================
+   Button Animations
+   =================================== */
+
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* ===================================
+   Score Animation
+   =================================== */
+
+.stat-value {
+    transition: all 0.3s ease;
+}
+
+.stat-value.score-increase {
+    animation: pulse 0.3s ease-out;
+    color: var(--warning-color);
+}
+
+/* ===================================
+   Achievement Notification Animation
+   =================================== */
+
+.achievement-notification {
+    animation: slideInRight 0.5s ease-out;
+}
+
+.achievement-notification.show {
+    animation: slideInRight 0.5s ease-out;
+}
+
+.achievement-notification.hide {
+    animation: slideOutRight 0.5s ease-out;
+}
+
+/* ===================================
+   Leaderboard Item Animation
+   =================================== */
+
+.leaderboard-item {
+    animation: fadeIn 0.3s ease-out;
+    animation-fill-mode: both;
+}
+
+.leaderboard-item:nth-child(1) { animation-delay: 0.1s; }
+.leaderboard-item:nth-child(2) { animation-delay: 0.2s; }
+.leaderboard-item:nth-child(3) { animation-delay: 0.3s; }
+.leaderboard-item:nth-child(4) { animation-delay: 0.4s; }
+.leaderboard-item:nth-child(5) { animation-delay: 0.5s; }
+.leaderboard-item:nth-child(6) { animation-delay: 0.6s; }
+.leaderboard-item:nth-child(7) { animation-delay: 0.7s; }
+.leaderboard-item:nth-child(8) { animation-delay: 0.8s; }
+.leaderboard-item:nth-child(9) { animation-delay: 0.9s; }
+.leaderboard-item:nth-child(10) { animation-delay: 1s; }
+
+/* ===================================
+   D-pad Button Animation
+   =================================== */
+
+.dpad-btn {
+    transition: all 0.1s ease;
+}
+
+.dpad-btn:active {
+    animation: ripple 0.6s ease-out;
+}
+
+/* ===================================
+   Food Pulsate Animation (for canvas)
+   =================================== */
+
+@keyframes foodPulsate {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* ===================================
+   Loading Animation
+   =================================== */
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid var(--border-color);
+    border-top-color: var(--accent-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* ===================================
+   Particle Animation
+   =================================== */
+
+@keyframes particleFade {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0);
+    }
+}
+
+.particle {
+    animation: particleFade 1s ease-out forwards;
+}
+
+/* ===================================
+   Game Over Animation
+   =================================== */
+
+.gameover-screen .screen-title {
+    animation: shake 0.5s ease-out, glow 2s ease-in-out infinite;
+}
+
+/* ===================================
+   New High Score Animation
+   =================================== */
+
+.new-high-score {
+    animation: pulse 1s ease-in-out infinite, colorShift 3s linear infinite;
+}
+
+/* ===================================
+   Difficulty Button Animation
+   =================================== */
+
+.difficulty-btn {
+    transition: all 0.3s ease;
+}
+
+.difficulty-btn:hover .diff-icon {
+    animation: bounce 0.5s ease-in-out;
+}
+
+.difficulty-btn.active {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* ===================================
+   Canvas Fade In
+   =================================== */
+
+#gameCanvas {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* ===================================
+   Header Animation
+   =================================== */
+
+.game-header {
+    animation: slideInDown 0.5s ease-out;
+}
+
+/* ===================================
+   Footer Animation
+   =================================== */
+
+.game-footer {
+    animation: slideInUp 0.5s ease-out;
+}
+
+/* ===================================
+   Stat Box Animation
+   =================================== */
+
+.stat-box {
+    transition: all 0.3s ease;
+}
+
+.stat-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 255, 136, 0.2);
+}
+
+/* ===================================
+   Settings Item Animation
+   =================================== */
+
+.setting-item {
+    transition: all 0.2s ease;
+}
+
+.setting-item:hover {
+    background: var(--tertiary-bg);
+    transform: translateX(4px);
+}
+
+/* ===================================
+   Icon Button Pulse
+   =================================== */
+
+.icon-btn.active {
+    animation: pulse 1s ease-in-out infinite;
+}
+
+/* ===================================
+   Transition Utilities
+   =================================== */
+
+.transition-fast {
+    transition: all var(--transition-fast);
+}
+
+.transition-base {
+    transition: all var(--transition-base);
+}
+
+.transition-slow {
+    transition: all var(--transition-slow);
+}
+
+/* ===================================
+   Hover Effects
+   =================================== */
+
+.hover-lift {
+    transition: transform 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+}
+
+.hover-glow {
+    transition: box-shadow 0.3s ease;
+}
+
+.hover-glow:hover {
+    box-shadow: 0 0 20px var(--accent-color);
+}
+
+/* ===================================
+   Focus Animations
+   =================================== */
+
+*:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+    animation: pulse 1s ease-in-out;
+}
+
+/* ===================================
+   Delay Utilities
+   =================================== */
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+/* ===================================
+   Duration Utilities
+   =================================== */
+
+.duration-fast { animation-duration: 0.15s; }
+.duration-base { animation-duration: 0.3s; }
+.duration-slow { animation-duration: 0.5s; }
+.duration-slower { animation-duration: 1s; }

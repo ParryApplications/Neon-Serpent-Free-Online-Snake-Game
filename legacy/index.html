@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Primary Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Snake Game - Play Classic Snake Online Free | Snake Master 2026</title>
+    <meta name="title" content="Snake Game - Play Classic Snake Online Free | Snake Master 2026">
+    <meta name="description" content="Play the best Snake game online! Classic arcade gameplay with modern graphics, sound effects, and responsive controls. Free to play on mobile, tablet, and desktop. No download required!">
+    <meta name="keywords" content="snake game, play snake online, classic snake, arcade game, free online game, snake game 2026, mobile snake game, browser game">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="author" content="Snake Master">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourdomain.com/snake-game">
+    <meta property="og:title" content="Snake Game - Play Classic Snake Online Free">
+    <meta property="og:description" content="Play the best Snake game online! Classic arcade gameplay with modern graphics and responsive controls.">
+    <meta property="og:image" content="https://yourdomain.com/images/snake-game-preview.jpg">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://yourdomain.com/snake-game">
+    <meta property="twitter:title" content="Snake Game - Play Classic Snake Online Free">
+    <meta property="twitter:description" content="Play the best Snake game online! Classic arcade gameplay with modern graphics.">
+    <meta property="twitter:image" content="https://yourdomain.com/images/snake-game-preview.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://yourdomain.com/snake-game">
+    
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/ads.css">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Snake Game - Snake Master",
+        "description": "Classic Snake game with modern graphics and responsive controls. Play free online on any device.",
+        "genre": "Arcade Game",
+        "gamePlatform": ["Web Browser", "Mobile", "Desktop"],
+        "operatingSystem": "Any",
+        "applicationCategory": "Game",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "ratingCount": "1250"
+        },
+        "author": {
+            "@type": "Organization",
+            "name": "Snake Master"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Header -->
+    <header role="banner" class="game-header">
+        <div class="header-content">
+            <h1 class="game-logo">🐍 SNAKE MASTER</h1>
+            <div class="header-controls">
+                <button id="soundBtn" class="icon-btn" aria-label="Toggle sound" title="Toggle Sound">
+                    <span class="icon">🔊</span>
+                </button>
+                <button id="settingsBtn" class="icon-btn" aria-label="Open settings" title="Settings">
+                    <span class="icon">⚙️</span>
+                </button>
+                <button id="helpBtn" class="icon-btn" aria-label="Help" title="Help">
+                    <span class="icon">❓</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Game Container -->
+    <main role="main" class="game-main">
+        <!-- Ad Zone 1 - Top Banner -->
+        <div class="ad-container ad-zone-1" data-ad-size="728x90" aria-label="Advertisement">
+            <div class="ad-placeholder">Advertisement</div>
+        </div>
+
+        <div class="game-layout">
+            <!-- Left Sidebar (Desktop only) -->
+            <aside class="sidebar sidebar-left" aria-label="Advertisement">
+                <div class="ad-container ad-zone-2" data-ad-size="160x600">
+                    <div class="ad-placeholder">Ad</div>
+                </div>
+            </aside>
+
+            <!-- Game Canvas Area -->
+            <section class="game-section" aria-label="Game area">
+                <div class="game-container">
+                    <canvas id="gameCanvas" width="600" height="600" aria-label="Snake game canvas"></canvas>
+                    
+                    <!-- Game Overlays -->
+                    <div id="startScreen" class="overlay start-screen active">
+                        <div class="overlay-content">
+                            <!-- <h2 class="screen-title">🐍 SNAKE MASTER</h2> -->
+                            <p class="screen-subtitle">Classic arcade fun with modern graphics</p>
+                            
+                            <div class="difficulty-selector">
+                                <h3>Select Difficulty</h3>
+                                <div class="difficulty-buttons">
+                                    <button class="difficulty-btn" data-difficulty="easy">
+                                        <span class="diff-icon">😊</span>
+                                        <span class="diff-name">Easy</span>
+                                    </button>
+                                    <button class="difficulty-btn active" data-difficulty="normal">
+                                        <span class="diff-icon">😎</span>
+                                        <span class="diff-name">Normal</span>
+                                    </button>
+                                    <button class="difficulty-btn" data-difficulty="hard">
+                                        <span class="diff-icon">😤</span>
+                                        <span class="diff-name">Hard</span>
+                                    </button>
+                                    <button class="difficulty-btn" data-difficulty="expert">
+                                        <span class="diff-icon">🔥</span>
+                                        <span class="diff-name">Expert</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <button id="startBtn" class="btn btn-primary btn-large">
+                                <span>START GAME</span>
+                            </button>
+                            
+                            <div class="controls-hint">
+                                <p>🎮 Use Arrow Keys or WASD to move</p>
+                                <p>📱 Swipe or use on-screen controls on mobile</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="pauseScreen" class="overlay pause-screen">
+                        <div class="overlay-content">
+                            <h2 class="screen-title">⏸️ PAUSED</h2>
+                            <div class="pause-stats">
+                                <p>Score: <span id="pauseScore">0</span></p>
+                                <p>Level: <span id="pauseLevel">1</span></p>
+                            </div>
+                            <div class="pause-buttons">
+                                <button id="resumeBtn" class="btn btn-primary">
+                                    <span>▶️ Resume</span>
+                                </button>
+                                <button id="restartBtn" class="btn btn-secondary">
+                                    <span>🔄 Restart</span>
+                                </button>
+                                <button id="quitBtn" class="btn btn-secondary">
+                                    <span>🏠 Main Menu</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="gameOverScreen" class="overlay gameover-screen">
+                        <div class="overlay-content">
+                            <h2 class="screen-title">💀 GAME OVER</h2>
+                            <div class="final-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Final Score</span>
+                                    <span id="finalScore" class="stat-value">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">High Score</span>
+                                    <span id="highScore" class="stat-value">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Level Reached</span>
+                                    <span id="finalLevel" class="stat-value">1</span>
+                                </div>
+                            </div>
+                            <div id="newHighScore" class="new-high-score" style="display: none;">
+                                <p>🎉 NEW HIGH SCORE! 🎉</p>
+                                <input type="text" id="playerName" placeholder="Enter your name" maxlength="15">
+                            </div>
+                            <div class="gameover-buttons">
+                                <button id="playAgainBtn" class="btn btn-primary btn-large">
+                                    <span>🎮 Play Again</span>
+                                </button>
+                                <button id="mainMenuBtn" class="btn btn-secondary">
+                                    <span>🏠 Main Menu</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Controls -->
+                <div id="mobileControls" class="mobile-controls">
+                    <div class="dpad">
+                        <button class="dpad-btn dpad-up" data-direction="up" aria-label="Move up">
+                            <span>▲</span>
+                        </button>
+                        <button class="dpad-btn dpad-left" data-direction="left" aria-label="Move left">
+                            <span>◀</span>
+                        </button>
+                        <button class="dpad-btn dpad-center" aria-label="Center">
+                            <span>●</span>
+                        </button>
+                        <button class="dpad-btn dpad-right" data-direction="right" aria-label="Move right">
+                            <span>▶</span>
+                        </button>
+                        <button class="dpad-btn dpad-down" data-direction="down" aria-label="Move down">
+                            <span>▼</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Sidebar -->
+            <aside class="sidebar sidebar-right" aria-label="Game stats">
+                <div class="stats-panel">
+                    <div class="stat-box">
+                        <span class="stat-label">Score</span>
+                        <span id="currentScore" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">High Score</span>
+                        <span id="displayHighScore" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Level</span>
+                        <span id="currentLevel" class="stat-value">1</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Speed</span>
+                        <span id="currentSpeed" class="stat-value">1x</span>
+                    </div>
+                </div>
+
+                <div class="ad-container ad-zone-3" data-ad-size="300x250">
+                    <div class="ad-placeholder">Advertisement</div>
+                </div>
+
+                <div class="leaderboard-panel">
+                    <h2>🏆 Leaderboard</h2>
+                    <div id="leaderboardList" class="leaderboard-list">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ Settings</h2>
+                <button class="modal-close" aria-label="Close settings">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <h3>🔊 Audio</h3>
+                    <div class="setting-item">
+                        <label for="masterVolume">Master Volume</label>
+                        <input type="range" id="masterVolume" min="0" max="100" value="70">
+                        <span id="volumeValue">70%</span>
+                    </div>
+                    <div class="setting-item">
+                        <label for="soundEffects">Sound Effects</label>
+                        <input type="checkbox" id="soundEffects" checked>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <h3>🎨 Graphics</h3>
+                    <div class="setting-item">
+                        <label for="particleEffects">Particle Effects</label>
+                        <input type="checkbox" id="particleEffects" checked>
+                    </div>
+                    <div class="setting-item">
+                        <label for="gridLines">Show Grid</label>
+                        <input type="checkbox" id="gridLines">
+                    </div>
+                    <div class="setting-item">
+                        <label for="themeSelect">Theme</label>
+                        <select id="themeSelect">
+                            <option value="classic">Classic (Default)</option>
+                            <option value="neon">Neon</option>
+                            <option value="retro">Retro</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <h3>🎮 Controls</h3>
+                    <div class="setting-item">
+                        <label for="controlSensitivity">Control Sensitivity</label>
+                        <input type="range" id="controlSensitivity" min="1" max="10" value="5">
+                        <span id="sensitivityValue">5</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveSettings" class="btn btn-primary">Save</button>
+                <button class="modal-close btn btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>❓ How to Play</h2>
+                <button class="modal-close" aria-label="Close help">&times;</button>
+            </div>
+            <div class="modal-body">
+                <section class="help-section">
+                    <h3>🎯 Objective</h3>
+                    <p>Control the snake to eat food and grow longer. Avoid hitting walls or your own tail!</p>
+                </section>
+
+                <section class="help-section">
+                    <h3>🎮 Controls</h3>
+                    <ul>
+                        <li><strong>Desktop:</strong> Arrow Keys or WASD to move</li>
+                        <li><strong>Mobile:</strong> Swipe in any direction or use on-screen D-pad</li>
+                        <li><strong>Pause:</strong> Press Space or ESC</li>
+                        <li><strong>Restart:</strong> Press R (during game over)</li>
+                        <li><strong>Mute:</strong> Press M</li>
+                    </ul>
+                </section>
+
+                <section class="help-section">
+                    <h3>🍎 Food Types</h3>
+                    <ul>
+                        <li><strong>Regular Food (Red):</strong> +10 points</li>
+                        <li><strong>Special Food (Gold):</strong> +25 points</li>
+                        <li><strong>Power-ups (Various):</strong> Special abilities</li>
+                    </ul>
+                </section>
+
+                <section class="help-section">
+                    <h3>⚡ Power-ups</h3>
+                    <ul>
+                        <li><strong>Speed Boost:</strong> Temporary speed increase</li>
+                        <li><strong>Shield:</strong> Survive one collision</li>
+                        <li><strong>Score Multiplier:</strong> 2x points for limited time</li>
+                        <li><strong>Slow Motion:</strong> Slows down time</li>
+                    </ul>
+                </section>
+
+                <section class="help-section">
+                    <h3>📊 Scoring</h3>
+                    <p>Score increases with each food eaten. Higher difficulty levels give bonus multipliers!</p>
+                </section>
+            </div>
+            <div class="modal-footer">
+                <button id="closeHelpBtn" class="btn btn-primary">Got it!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievement Notification -->
+    <div id="achievementNotification" class="achievement-notification">
+        <div class="achievement-content">
+            <span class="achievement-icon">🏅</span>
+            <div class="achievement-text">
+                <strong id="achievementTitle">Achievement Unlocked!</strong>
+                <p id="achievementDesc">Description</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer role="contentinfo" class="game-footer">
+        <div class="footer-content">
+            <p>Built with ❤️ by <a href="https://parryapplications.com" target="_blank" rel="noopener noreferrer">ParryApplications</a></p>
+            <p>&copy; 2026 ParryApplications. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/constants.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/snake.js"></script>
+    <script src="js/food.js"></script>
+    <script src="js/powerups.js"></script>
+    <script src="js/controls.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/leaderboard.js"></script>
+    <script src="js/achievements.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

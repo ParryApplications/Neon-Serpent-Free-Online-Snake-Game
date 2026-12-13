@@ -1,0 +1,418 @@
+/* ===================================
+   Snake Game - Responsive Styles
+   Mobile-First Approach
+   =================================== */
+
+/* ===================================
+   Mobile Small (<376px)
+   =================================== */
+@media (max-width: 375px) {
+    .game-header {
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+    
+    .game-logo {
+        font-size: var(--text-xl);
+    }
+    
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+        font-size: var(--text-lg);
+    }
+    
+    .game-main {
+        padding: var(--spacing-sm);
+    }
+    
+    .difficulty-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .final-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .dpad {
+        width: 140px;
+        height: 140px;
+    }
+    
+    .dpad-btn {
+        font-size: var(--text-xl);
+    }
+}
+
+/* ===================================
+   Mobile Portrait (376px - 575px)
+   =================================== */
+@media (min-width: 376px) and (max-width: 575px) {
+    .mobile-controls {
+        display: flex;
+    }
+    
+    .stats-panel {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .game-container {
+        padding: var(--spacing-sm);
+    }
+}
+
+/* ===================================
+   Mobile Landscape / Phablet (576px - 767px)
+   =================================== */
+@media (min-width: 576px) and (max-width: 767px) {
+    .mobile-controls {
+        display: flex;
+    }
+    
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats-panel {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    /* Landscape optimization */
+    @media (orientation: landscape) {
+        .game-main {
+            padding: var(--spacing-md);
+        }
+        
+        .game-container {
+            max-width: 500px;
+        }
+        
+        .mobile-controls {
+            position: fixed;
+            bottom: var(--spacing-lg);
+            right: var(--spacing-lg);
+            margin: 0;
+            z-index: var(--z-dropdown);
+        }
+        
+        .dpad {
+            width: 140px;
+            height: 140px;
+            opacity: 0.8;
+        }
+        
+        .dpad:hover {
+            opacity: 1;
+        }
+    }
+}
+
+/* ===================================
+   Tablet Portrait (768px - 991px)
+   =================================== */
+@media (min-width: 768px) and (max-width: 991px) {
+    .game-layout {
+        grid-template-columns: 1fr 300px;
+        grid-template-areas:
+            "game sidebar-right";
+    }
+    
+    .game-section {
+        grid-area: game;
+    }
+    
+    .sidebar-right {
+        display: block;
+        grid-area: sidebar-right;
+    }
+    
+    .sidebar-left {
+        display: none;
+    }
+    
+    .mobile-controls {
+        display: flex;
+    }
+    
+    .stats-panel {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .game-container {
+        max-width: 100%;
+    }
+    
+    /* Tablet landscape */
+    @media (orientation: landscape) {
+        .game-layout {
+            grid-template-columns: 200px 1fr 250px;
+            grid-template-areas:
+                "sidebar-left game sidebar-right";
+        }
+        
+        .sidebar-left {
+            display: block;
+            grid-area: sidebar-left;
+        }
+        
+        .leaderboard-panel h2 {
+            font-size: var(--text-base);
+        }
+        
+        .mobile-controls {
+            display: none;
+        }
+    }
+}
+
+/* ===================================
+   Tablet Landscape / Small Desktop (992px - 1199px)
+   =================================== */
+@media (min-width: 992px) and (max-width: 1199px) {
+    .game-layout {
+        grid-template-columns: 200px 1fr 300px;
+        grid-template-areas:
+            "sidebar-left game sidebar-right";
+    }
+    
+    .game-section {
+        grid-area: game;
+    }
+    
+    .sidebar-left {
+        display: block;
+        grid-area: sidebar-left;
+    }
+    
+    .sidebar-right {
+        display: block;
+        grid-area: sidebar-right;
+    }
+    
+    .mobile-controls {
+        display: none;
+    }
+    
+    .stats-panel {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .game-container {
+        max-width: 600px;
+    }
+}
+
+/* ===================================
+   Desktop (1200px - 1399px)
+   =================================== */
+@media (min-width: 1200px) and (max-width: 1399px) {
+    .game-layout {
+        grid-template-columns: 220px 1fr 320px;
+        grid-template-areas:
+            "sidebar-left game sidebar-right";
+    }
+    
+    .game-section {
+        grid-area: game;
+    }
+    
+    .sidebar-left {
+        display: block;
+        grid-area: sidebar-left;
+    }
+    
+    .sidebar-right {
+        display: block;
+        grid-area: sidebar-right;
+    }
+    
+    .mobile-controls {
+        display: none;
+    }
+    
+    .stats-panel {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ===================================
+   Large Desktop (≥1400px)
+   =================================== */
+@media (min-width: 1400px) {
+    .game-layout {
+        grid-template-columns: 250px 1fr 350px;
+        grid-template-areas:
+            "sidebar-left game sidebar-right";
+    }
+    
+    .game-section {
+        grid-area: game;
+    }
+    
+    .sidebar-left {
+        display: block;
+        grid-area: sidebar-left;
+    }
+    
+    .sidebar-right {
+        display: block;
+        grid-area: sidebar-right;
+    }
+    
+    .mobile-controls {
+        display: none;
+    }
+    
+    .stats-panel {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .game-main {
+        padding: var(--spacing-xl);
+    }
+}
+
+/* ===================================
+   Touch Device Optimizations
+   =================================== */
+@media (hover: none) and (pointer: coarse) {
+    /* Increase touch targets */
+    .icon-btn,
+    .dpad-btn,
+    .btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    
+    /* Show mobile controls */
+    .mobile-controls {
+        display: flex;
+    }
+    
+    /* Remove hover effects on touch devices */
+    .icon-btn:hover,
+    .btn:hover,
+    .difficulty-btn:hover {
+        transform: none;
+    }
+    
+    /* Active states for touch */
+    .icon-btn:active,
+    .btn:active {
+        transform: scale(0.95);
+    }
+}
+
+/* ===================================
+   Print Styles
+   =================================== */
+@media print {
+    .game-header,
+    .sidebar-left,
+    .sidebar-right,
+    .mobile-controls,
+    .ad-container,
+    .game-footer,
+    .modal,
+    .achievement-notification {
+        display: none !important;
+    }
+    
+    .game-main {
+        padding: 0;
+    }
+    
+    .game-container {
+        border: 2px solid #000;
+        box-shadow: none;
+    }
+}
+
+/* ===================================
+   Reduced Motion
+   =================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===================================
+   High Contrast Mode
+   =================================== */
+@media (prefers-contrast: high) {
+    :root {
+        --border-color: rgba(255, 255, 255, 0.5);
+        --text-secondary: #ffffff;
+    }
+    
+    .game-container,
+    .sidebar,
+    .modal-content {
+        border-width: 3px;
+    }
+}
+
+/* ===================================
+   Dark Mode (System Preference)
+   =================================== */
+@media (prefers-color-scheme: dark) {
+    /* Already dark by default, but can add overrides if needed */
+}
+
+/* ===================================
+   Orientation Change Handling
+   =================================== */
+@media (orientation: portrait) {
+    .game-container {
+        aspect-ratio: 1 / 1;
+    }
+}
+
+@media (orientation: landscape) {
+    .game-container {
+        aspect-ratio: 1 / 1;
+        max-height: 70vh;
+    }
+}
+
+/* ===================================
+   Safe Area Insets (for notched devices)
+   =================================== */
+@supports (padding: max(0px)) {
+    .game-header {
+        padding-left: max(var(--spacing-lg), env(safe-area-inset-left));
+        padding-right: max(var(--spacing-lg), env(safe-area-inset-right));
+    }
+    
+    .game-main {
+        padding-left: max(var(--spacing-lg), env(safe-area-inset-left));
+        padding-right: max(var(--spacing-lg), env(safe-area-inset-right));
+        padding-bottom: max(var(--spacing-lg), env(safe-area-inset-bottom));
+    }
+    
+    .mobile-controls {
+        padding-bottom: max(var(--spacing-lg), env(safe-area-inset-bottom));
+    }
+}
+
+/* ===================================
+   Foldable Device Support
+   =================================== */
+@media (horizontal-viewport-segments: 2) {
+    .game-layout {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ===================================
+   Container Queries (Future-proofing)
+   =================================== */
+@container (min-width: 768px) {
+    .stats-panel {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
